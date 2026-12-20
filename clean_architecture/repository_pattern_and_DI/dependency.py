@@ -1,9 +1,13 @@
-from functools import lru_cache
+from collections.abc import Iterator
 
-from repository import InMemoryRepository, Repository
+from db import SessionLocal
+from repository import Repository, SqlRepository
 
 
-@lru_cache  
-def get_repository() -> Repository:
-
-    return InMemoryRepository()
+def get_repository() -> Iterator[Repository]:
+    # A new session per request, closed when the request ends.
+    session = SessionLocal()
+    try:
+        yield SqlRepository(session)
+    finally:
+        session.close()
