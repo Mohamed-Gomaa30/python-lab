@@ -20,13 +20,14 @@ class Repository(ABC):
 
 class InMemoryRepository(Repository):
     def __init__(self) -> None:
-        self._items: dict[int, Item] = {}
+        self._items: dict[int, str] = {}
 
     def add(self, item: Item) -> None:
-        self._items[item.key] = item
+        self._items[item.key] = item.item
 
     def get(self, key: int) -> Item | None:
-        return self._items.get(key)
+        value = self._items.get(key)
+        return Item(key = key, item = value) if value is not None else None 
 
 class SqlRepository(Repository): 
 

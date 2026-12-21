@@ -1,9 +1,7 @@
-from pathlib import Path
-
+from pathlib import Path 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker, Mapped, mapped_column
 
-# Resolve the path from this file, not from wherever the app is started.
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
