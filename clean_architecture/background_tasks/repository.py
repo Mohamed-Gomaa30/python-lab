@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session
 from db import DocRow
 from schemas import Document, Status
 
-
 class Repository(ABC):
     @abstractmethod
     def add(self, document: Document) -> None: ...
@@ -13,6 +12,9 @@ class Repository(ABC):
 
     @abstractmethod
     def update_status(self, doc_id: str, status: Status) -> None: ...
+
+    @abstractmethod 
+    def rollback() -> None: ... 
 
 class SqlRepository(Repository):
     def __init__(self, session: Session) -> None:
@@ -43,3 +45,7 @@ class SqlRepository(Repository):
             raise LookupError(f"Document {doc_id} not found")
         row.doc_status = status.value
         self._session.commit()
+
+    def rollback(self):
+        self._session.rollback()
+

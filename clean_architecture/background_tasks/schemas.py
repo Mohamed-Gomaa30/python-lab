@@ -8,7 +8,6 @@ class Status(str, Enum):
     done = "done"
     failed = "failed"
 
-
 class Document(BaseModel):
     doc_id: str
     doc_path: Path
