@@ -28,6 +28,7 @@ def process_file(doc_id: str, uow: UnitOfWork) -> None:
             _process_document(doc.doc_path)
             uow.document.update_status(doc_id, Status.done)
             uow.commit()
+            
         except Exception:
             logger.exception("Processing document %s failed", doc_id)
             uow.rollback()
