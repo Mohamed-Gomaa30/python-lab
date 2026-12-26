@@ -5,7 +5,7 @@ from schemas import Status
 
 logger = logging.getLogger(__name__)
 
-def process_document(path: Path) -> None:
+def _process_document(path: Path) -> None:
     
     content = path.read_bytes()
     if not content:
@@ -21,7 +21,7 @@ def process_file(doc_id: str, repo:Repository) -> None:
 
     try:
         repo.update_status(doc_id, Status.processing)
-        process_document(document.doc_path)
+        _process_document(document.doc_path)
         repo.update_status(doc_id, Status.done)
     except Exception:
         logger.exception("Processing document %s failed", doc_id)
